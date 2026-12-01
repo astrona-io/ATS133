@@ -64,7 +64,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: git-restore
-    task_kind: fix
+    task_kind: troubleshooting
     learning_goals:
     - Unstage a file without losing it and fix the message of the last commit with amend.
     tags:
@@ -108,7 +108,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: git-revert
-    task_kind: fix
+    task_kind: troubleshooting
     learning_goals:
     - Remove a local-only commit with reset and undo a shared commit with revert.
     tags:
@@ -149,7 +149,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 10m
     topic: git-reflog
-    task_kind: fix
+    task_kind: troubleshooting
     learning_goals:
     - Find commits lost to a hard reset in the reflog and move the branch back to them.
     tags:
