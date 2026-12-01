@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">What the three modes of git reset keep</title>
+  <desc id="desc">A row of four commits: Plan the route, Raise the top speed, Add the ice field, Add debug notes. The branch main moves back from Add debug notes to Add the ice field. Below, three rows: with --soft the change of debug.md stays staged; with --mixed it stays in the working tree but is not staged; with --hard it is gone, together with any uncommitted edit.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="box" x="30" y="40" width="150" height="54" rx="8"/>
+  <text class="code" x="44" y="62">e06b62d</text>
+  <text x="44" y="82">Plan the route</text>
+  <rect class="box" x="210" y="40" width="160" height="54" rx="8"/>
+  <text class="code" x="224" y="62">7fa4ab8</text>
+  <text x="224" y="82">Raise the top speed</text>
+  <rect class="ok" x="400" y="40" width="150" height="54" rx="8"/>
+  <text class="code" x="414" y="62">485f4ec</text>
+  <text x="414" y="82">Add the ice field</text>
+  <rect class="drop" x="580" y="40" width="150" height="54" rx="8"/>
+  <text class="code" x="594" y="62">974594a</text>
+  <text x="594" y="82">Add debug notes</text>
+  <path class="line" d="M180 67 L206 67" marker-end="url(#arrow)"/>
+  <path class="line" d="M370 67 L396 67" marker-end="url(#arrow)"/>
+  <path class="dashed" d="M550 67 L576 67"/>
+  <text class="code strong" x="640" y="124">main</text>
+  <path class="dashed" d="M655 112 L655 98"/>
+  <path class="line" d="M630 120 C 560 140, 500 140, 478 100" marker-end="url(#arrow)"/>
+  <text class="code" x="470" y="150">git reset HEAD~1</text>
+  <text class="label" x="30" y="190">The change of debug.md after the reset:</text>
+  <rect class="ask" x="30" y="205" width="700" height="38" rx="8"/>
+  <text class="code strong" x="46" y="229">--soft</text>
+  <text x="170" y="229">stays staged, ready to commit again</text>
+  <rect class="box" x="30" y="253" width="700" height="38" rx="8"/>
+  <text class="code strong" x="46" y="277">--mixed</text>
+  <text x="170" y="277">stays in the working tree, not staged (the default)</text>
+  <rect class="drop" x="30" y="301" width="700" height="38" rx="8"/>
+  <text class="code strong" x="46" y="325">--hard</text>
+  <text x="170" y="325">gone from the folder, with every uncommitted edit</text>
+</svg>

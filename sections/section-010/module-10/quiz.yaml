@@ -1,0 +1,177 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats133-010-01
+course_id: ATS133
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Restore Files And Amend A Commit
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats133-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Discard unstaged changes to a file.
+  source_readings:
+  - sections/section-010/module-10/course-010-discard-changes-with-restore.md
+  prompt: You edited `plan.md` and want the last saved version back. Nothing is staged. Which command
+    throws your edit away?
+  options:
+  - id: a
+    text: '`git restore plan.md`'
+    explanation: Correct. It copies the file from the staging area over your edit.
+  - id: b
+    text: '`git restore --staged plan.md`'
+    explanation: That only changes the staging area; your edit stays in the file.
+  - id: c
+    text: '`git commit --amend plan.md`'
+    explanation: Amend replaces the last commit; it does not touch unstaged edits.
+  - id: d
+    text: '`git status plan.md`'
+    explanation: '`git status` only shows the state of the file.'
+  correct_option: a
+  explanation: '`git restore <file>` discards the unstaged changes of a file. Git keeps no copy of them.'
+- id: ats133-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know that discarded changes are lost.
+  source_readings:
+  - sections/section-010/module-10/course-010-discard-changes-with-restore.md
+  prompt: You ran `git restore notes.md` and now want the discarded edit back. What can Git do?
+  options:
+  - id: a
+    text: Bring it back with `git restore --staged notes.md`.
+    explanation: That works on the staging area, which never had your edit.
+  - id: b
+    text: Bring it back from the last commit.
+    explanation: The last commit has the old version, not your edit.
+  - id: c
+    text: Nothing. The edit was never committed or staged, so Git has no copy of it.
+    explanation: Correct. That is why you read `git diff` before you restore.
+  - id: d
+    text: Bring it back with `git commit --amend`.
+    explanation: Amend cannot recover text Git never stored.
+  correct_option: c
+  explanation: '`git restore <file>` cannot be undone. Check `git diff` first.'
+- id: ats133-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Unstage a file without losing the change.
+  source_readings:
+  - sections/section-010/module-10/course-020-unstage-with-restore-staged.md
+  prompt: You staged `secrets.txt` by mistake. You want it out of the next commit but still in the folder.
+    Which command do you run?
+  options:
+  - id: a
+    text: '`git restore secrets.txt`'
+    explanation: Without `--staged`, it works on the working tree, not on the staging area.
+  - id: b
+    text: '`git restore --staged secrets.txt`'
+    explanation: Correct. The file leaves the staging area and stays in the folder.
+  - id: c
+    text: '`git rm secrets.txt`'
+    explanation: That deletes the file from the folder as well.
+  - id: d
+    text: '`git commit --amend --no-edit`'
+    explanation: That would put the staged file into the last commit.
+  correct_option: b
+  explanation: '`git restore --staged <file>` takes a file out of the staging area and leaves the working
+    tree as it is.'
+- id: ats133-010-01-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Predict the state of a new file after unstaging.
+  source_readings:
+  - sections/section-010/module-10/course-020-unstage-with-restore-staged.md
+  prompt: '`draft.md` is a new file that you staged and never committed. What does `git status` show after
+    `git restore --staged draft.md`?'
+  options:
+  - id: a
+    text: '`deleted: draft.md`'
+    explanation: The file stays in the folder; nothing is deleted.
+  - id: b
+    text: '`modified: draft.md`'
+    explanation: A file that is not in the last commit cannot show as modified.
+  - id: c
+    text: '`draft.md` under Untracked files.'
+    explanation: Correct. A new file becomes untracked again.
+  - id: d
+    text: '`new file: draft.md` under Changes to be committed.'
+    explanation: That is the state before you unstaged it.
+  correct_option: c
+  explanation: Unstaging a new file makes it untracked. It stays in the folder until you remove it.
+- id: ats133-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Fix the message of the last commit.
+  source_readings:
+  - sections/section-010/module-10/course-030-fix-the-last-commit-with-amend.md
+  prompt: Your last commit is called `Add the crew lsit`. Nothing is staged and you have not pushed. How
+    do you fix the message?
+  options:
+  - id: a
+    text: '`git commit -m "Add the crew list"`'
+    explanation: That adds a new commit and leaves the typo in the old one.
+  - id: b
+    text: '`git commit --amend -m "Add the crew list"`'
+    explanation: Correct. It replaces the last commit with one that has the new message.
+  - id: c
+    text: '`git restore --staged -m "Add the crew list"`'
+    explanation: '`git restore` does not take a message.'
+  - id: d
+    text: '`git revert -m "Add the crew list"`'
+    explanation: Revert adds a commit that undoes changes; it does not rename a commit.
+  correct_option: b
+  explanation: '`git commit --amend -m "<message>"` replaces the last commit with a corrected one.'
+- id: ats133-010-01-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Add a forgotten file to the last commit.
+  source_readings:
+  - sections/section-010/module-10/course-030-fix-the-last-commit-with-amend.md
+  prompt: You forgot to include `crew.md` in your last commit. You staged it now. Which command adds it
+    to the last commit and keeps the message?
+  options:
+  - id: a
+    text: '`git commit --amend -m ""`'
+    explanation: An empty message does not keep the old one.
+  - id: b
+    text: '`git restore --staged crew.md`'
+    explanation: That takes the file back out of the staging area.
+  - id: c
+    text: '`git commit --amend --no-edit`'
+    explanation: Correct. The staged file goes into the new commit and the message stays.
+  - id: d
+    text: '`git commit --no-edit`'
+    explanation: Without `--amend`, Git makes a new commit.
+  correct_option: c
+  explanation: '`--no-edit` keeps the old message while `--amend` adds what is staged.'
+- id: ats133-010-01-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why amend needs care.
+  source_readings:
+  - sections/section-010/module-10/course-030-fix-the-last-commit-with-amend.md
+  prompt: Why should you not amend a commit you have already pushed?
+  options:
+  - id: a
+    text: Amend deletes the files of the commit.
+    explanation: The files stay; amend builds a new commit from them.
+  - id: b
+    text: Git refuses to amend a commit that has a remote.
+    explanation: Git amends it, which is the problem.
+  - id: c
+    text: Amend makes a new commit with a new ID, so the shared history and yours no longer match.
+    explanation: Correct. Amend only commits that are still on your computer.
+  - id: d
+    text: Amend only works on the first commit of a branch.
+    explanation: Amend works on the last commit of the current branch.
+  correct_option: c
+  explanation: Amending replaces the commit with a new one. Others who have the old commit would get a
+    history that disagrees with theirs.

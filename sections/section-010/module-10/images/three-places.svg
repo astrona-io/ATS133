@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Which place each small undo command changes</title>
+  <desc id="desc">Three boxes from left to right: the working tree, the staging area and the last commit. An arrow from the staging area to the working tree is labelled git restore file, which throws away unstaged edits. An arrow from the last commit to the staging area is labelled git restore --staged file, which unstages and keeps the edits. Below the last commit, git commit --amend replaces the last commit with a new one built from it and the staging area.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .bad { fill: #c53030; }
+    .good { fill: #2f855a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="box" x="30" y="40" width="190" height="80" rx="8"/>
+  <text class="strong" x="50" y="72">Working tree</text>
+  <text x="50" y="96">the files you edit</text>
+  <rect class="ask" x="285" y="40" width="190" height="80" rx="8"/>
+  <text class="strong" x="305" y="72">Staging area</text>
+  <text x="305" y="96">the next commit</text>
+  <rect class="ok" x="540" y="40" width="190" height="80" rx="8"/>
+  <text class="strong" x="560" y="72">Last commit</text>
+  <text class="code" x="560" y="96">HEAD</text>
+  <path class="line" d="M285 80 L224 80" marker-end="url(#arrow)"/>
+  <text class="code" x="140" y="160">git restore &lt;file&gt;</text>
+  <text class="bad" x="140" y="180">unstaged edits are thrown away</text>
+  <path class="line" d="M255 82 L255 142" />
+  <path class="line" d="M540 80 L479 80" marker-end="url(#arrow)"/>
+  <text class="code" x="395" y="160">git restore --staged &lt;file&gt;</text>
+  <text class="good" x="395" y="180">edits stay in the file</text>
+  <path class="line" d="M510 82 L510 142" />
+  <rect class="ok" x="540" y="210" width="190" height="60" rx="8"/>
+  <text class="code" x="556" y="236">git commit --amend</text>
+  <text x="556" y="256">new commit replaces it</text>
+  <path class="line" d="M635 120 L635 206" marker-end="url(#arrow)"/>
+  <text class="label" x="30" y="236">Copy direction: arrows point to the place</text>
+  <text class="label" x="30" y="256">that the command changes.</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">git log and git reflog after a hard reset</title>
+  <desc id="desc">Left: git log after git reset --hard HEAD~2 shows one commit, cc5213c Describe the orbit. The commits 92b82f1 and 59fa3f8 are drawn dashed, no longer on the branch. Right: git reflog lists HEAD@{0} reset to cc5213c, HEAD@{1} 59fa3f8, HEAD@{2} 92b82f1, HEAD@{3} cc5213c, so the lost commit still has a name.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ghost { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .bad { fill: #c53030; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <text class="label" x="30" y="30">git log --oneline</text>
+  <rect class="ghost" x="30" y="45" width="330" height="50" rx="8"/>
+  <text class="code bad" x="46" y="75">59fa3f8 Add the next close approach</text>
+  <rect class="ghost" x="30" y="115" width="330" height="50" rx="8"/>
+  <text class="code bad" x="46" y="145">92b82f1 Measure the tail</text>
+  <rect class="ok" x="30" y="185" width="330" height="50" rx="8"/>
+  <text class="code" x="46" y="215">cc5213c Describe the orbit</text>
+  <text class="code strong" x="30" y="265">main, HEAD</text>
+  <path class="line" d="M60 252 L60 240" marker-end="url(#arrow)"/>
+  <text class="bad" x="30" y="295">dashed: no longer on the branch, not deleted</text>
+  <text class="label" x="410" y="30">git reflog</text>
+  <rect class="ask" x="410" y="45" width="360" height="44" rx="8"/>
+  <text class="code" x="426" y="72">cc5213c HEAD@{0}: reset: moving to HEAD~2</text>
+  <rect class="ok" x="410" y="99" width="360" height="44" rx="8"/>
+  <text class="code strong" x="426" y="126">59fa3f8 HEAD@{1}: commit: Add the ...</text>
+  <rect class="box" x="410" y="153" width="360" height="44" rx="8"/>
+  <text class="code" x="426" y="180">92b82f1 HEAD@{2}: commit: Measure ...</text>
+  <rect class="box" x="410" y="207" width="360" height="44" rx="8"/>
+  <text class="code" x="426" y="234">cc5213c HEAD@{3}: commit (initial): ...</text>
+  <path class="line" d="M408 121 C 385 121, 385 70, 364 70" marker-end="url(#arrow)"/>
+  <text x="410" y="285">git reset --hard HEAD@{1} moves main back.</text>
+</svg>
