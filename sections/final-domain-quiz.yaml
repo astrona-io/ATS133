@@ -1,0 +1,349 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats133-final
+course_id: ATS133
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats133-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Discard an unstaged edit.
+  source_readings:
+  - sections/section-010/module-10/course-010-discard-changes-with-restore.md
+  prompt: Which command throws away your unstaged edit to `speed.md`?
+  options:
+  - id: a
+    text: '`git reset speed.md`'
+    explanation: That unstages the file; the edit stays.
+  - id: b
+    text: '`git restore speed.md`'
+    explanation: Correct. The file goes back to its staged or committed version.
+  - id: c
+    text: '`git revert speed.md`'
+    explanation: Revert takes a commit, not a file.
+  - id: d
+    text: '`git reflog speed.md`'
+    explanation: The reflog lists moves of `HEAD`; it does not change files.
+  correct_option: b
+  explanation: '`git restore <file>` discards unstaged changes for good.'
+- id: ats133-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the undo hints of git status.
+  source_readings:
+  - sections/section-010/module-10/course-020-unstage-with-restore-staged.md
+  prompt: Under "Changes to be committed", which command does `git status` suggest to unstage a file?
+  options:
+  - id: a
+    text: '`git restore <file>`'
+    explanation: That is the hint for unstaged changes.
+  - id: b
+    text: '`git commit --amend`'
+    explanation: Amend replaces the last commit.
+  - id: c
+    text: '`git restore --staged <file>`'
+    explanation: Correct. `git status` names the undo command for each state.
+  - id: d
+    text: '`git reset --hard`'
+    explanation: That would throw away every change.
+  correct_option: c
+  explanation: '`git status` prints `(use "git restore --staged <file>..." to unstage)` above staged changes.'
+- id: ats133-final-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Throw a staged change away completely.
+  source_readings:
+  - sections/section-010/module-10/course-020-unstage-with-restore-staged.md
+  prompt: You staged an edit to `plan.md` and now want neither the staged nor the working-tree change.
+    Which pair of commands does it?
+  options:
+  - id: a
+    text: '`git restore plan.md`, then `git restore --staged plan.md`'
+    explanation: The first command brings back the staged version, so the edit survives.
+  - id: b
+    text: '`git restore --staged plan.md`, then `git restore plan.md`'
+    explanation: Correct. Unstage first, then discard the edit.
+  - id: c
+    text: '`git commit --amend`, then `git restore plan.md`'
+    explanation: Amend would put the edit into the last commit.
+  - id: d
+    text: '`git revert plan.md`'
+    explanation: Revert works on commits.
+  correct_option: b
+  explanation: Unstage with `git restore --staged`, then discard with `git restore`.
+- id: ats133-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise older undo commands.
+  source_readings:
+  - sections/section-010/module-10/course-020-unstage-with-restore-staged.md
+  prompt: An older guide says `git reset HEAD notes.md`. Which newer command does the same job?
+  options:
+  - id: a
+    text: '`git restore --staged notes.md`'
+    explanation: Correct. Both take the file out of the staging area.
+  - id: b
+    text: '`git restore notes.md`'
+    explanation: That discards the working-tree change instead.
+  - id: c
+    text: '`git reset --hard notes.md`'
+    explanation: '`--hard` does not take a path, and it would throw changes away.'
+  - id: d
+    text: '`git revert notes.md`'
+    explanation: Revert works on commits.
+  correct_option: a
+  explanation: '`git reset HEAD <file>` and `git restore --staged <file>` both unstage a file.'
+- id: ats133-final-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Predict what amend takes in.
+  source_readings:
+  - sections/section-010/module-10/course-030-fix-the-last-commit-with-amend.md
+  prompt: '`draft.md` is staged. You run `git commit --amend -m "Add the supply list"`. What is in the
+    new commit?'
+  options:
+  - id: a
+    text: Only the new message; staged files wait for the next commit.
+    explanation: Amend takes everything that is staged.
+  - id: b
+    text: The new message and `draft.md`, together with the files of the old commit.
+    explanation: Correct. Unstage what does not belong before you amend.
+  - id: c
+    text: Only `draft.md`; the old files are removed.
+    explanation: The files of the old commit stay.
+  - id: d
+    text: Nothing; Git refuses to amend while files are staged.
+    explanation: Git amends without asking.
+  correct_option: b
+  explanation: '`git commit --amend` builds the new commit from the old one plus everything staged.'
+- id: ats133-final-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know that amend changes the commit ID.
+  source_readings:
+  - sections/section-010/module-10/course-030-fix-the-last-commit-with-amend.md
+  prompt: After `git commit --amend -m "Add the crew list"`, what is true about the last commit?
+  options:
+  - id: a
+    text: It has the same ID with a new message.
+    explanation: The message is part of the commit, so the ID changes.
+  - id: b
+    text: It is a new commit with a new ID; the branch points at it.
+    explanation: Correct. The old commit is no longer on the branch.
+  - id: c
+    text: Git has added a second commit after the old one.
+    explanation: Amend replaces the last commit.
+  - id: d
+    text: The old commit is deleted at once.
+    explanation: It stays in the repository and in the reflog for a while.
+  correct_option: b
+  explanation: Amend builds a new commit and moves the branch to it.
+- id: ats133-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what git revert leaves in the history.
+  source_readings:
+  - sections/section-010/module-20/course-010-revert-a-commit.md
+  prompt: After `git revert df7cdb8`, which commits are on the branch?
+  options:
+  - id: a
+    text: The commits before `df7cdb8` only.
+    explanation: Revert removes nothing.
+  - id: b
+    text: The same commits as before, with `df7cdb8` changed.
+    explanation: Commits never change.
+  - id: c
+    text: All the old commits, including `df7cdb8`, plus a new commit that undoes it.
+    explanation: Correct. The history is kept.
+  - id: d
+    text: Only the new revert commit.
+    explanation: The old commits stay.
+  correct_option: c
+  explanation: Revert adds one commit with the opposite change and keeps every existing commit.
+- id: ats133-final-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Keep the suggested revert message.
+  source_readings:
+  - sections/section-010/module-20/course-010-revert-a-commit.md
+  prompt: Which option makes `git revert` use the suggested message without opening the editor?
+  options:
+  - id: a
+    text: '`--soft`'
+    explanation: That is a reset mode.
+  - id: b
+    text: '`-m`'
+    explanation: For revert, `-m` does not set the message.
+  - id: c
+    text: '`--no-edit`'
+    explanation: Correct. The message stays `Revert "<message>"`.
+  - id: d
+    text: '`--amend`'
+    explanation: '`git revert` has no `--amend` option.'
+  correct_option: c
+  explanation: '`git revert --no-edit <commit>` keeps the message `Revert "<message>"`.'
+- id: ats133-final-q09
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Match each reset mode to its result.
+  source_readings:
+  - sections/section-010/module-20/course-020-reset-moves-the-branch.md
+  prompt: Which reset mode moves the branch back and leaves the changes of the removed commit in the files,
+    unstaged?
+  options:
+  - id: a
+    text: '`--soft`'
+    explanation: With `--soft`, the changes stay staged.
+  - id: b
+    text: '`--mixed`'
+    explanation: Correct. It is the default mode of `git reset`.
+  - id: c
+    text: '`--hard`'
+    explanation: With `--hard`, the changes are gone.
+  - id: d
+    text: '`--keep-staged`'
+    explanation: There is no such option.
+  correct_option: b
+  explanation: '`--soft` keeps changes staged, `--mixed` keeps them unstaged, `--hard` throws them away.'
+- id: ats133-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Check before a hard reset.
+  source_readings:
+  - sections/section-010/module-20/course-020-reset-moves-the-branch.md
+  prompt: What should you check before `git reset --hard`?
+  options:
+  - id: a
+    text: That the commit is already pushed.
+    explanation: Pushed commits should not be reset at all.
+  - id: b
+    text: That `git status` shows no uncommitted edits you want to keep.
+    explanation: Correct. `--hard` throws them away for good.
+  - id: c
+    text: That the reflog is empty.
+    explanation: The reflog is what lets you undo the reset.
+  - id: d
+    text: That `origin/main` is ahead of your branch.
+    explanation: That has nothing to do with losing edits.
+  correct_option: b
+  explanation: '`git reset --hard` overwrites the staging area and the working tree, so read `git status`
+    first.'
+- id: ats133-final-q11
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose between revert and reset.
+  source_readings:
+  - sections/section-010/module-20/course-030-choose-revert-or-reset.md
+  prompt: '`git log --oneline origin/main` lists a commit you want to undo. Which command fits?'
+  options:
+  - id: a
+    text: '`git revert`'
+    explanation: Correct. The commit is shared, so you undo it with a new commit.
+  - id: b
+    text: '`git reset --hard`'
+    explanation: Resetting a shared commit rewrites history others already have.
+  - id: c
+    text: '`git commit --amend`'
+    explanation: Amend only replaces the last local commit.
+  - id: d
+    text: '`git restore --staged`'
+    explanation: That only unstages files.
+  correct_option: a
+  explanation: Commits in `origin/main` are shared. Undo them with revert.
+- id: ats133-final-q12
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Order a reset and a revert.
+  source_readings:
+  - sections/section-010/module-20/course-030-choose-revert-or-reset.md
+  prompt: You need to remove the newest local-only commit and revert an older shared commit. In which
+    order?
+  options:
+  - id: a
+    text: Revert first, then `git reset --hard HEAD~1`.
+    explanation: The reset would then remove the new revert commit, not the local commit.
+  - id: b
+    text: Reset the local commit first, then revert the shared one.
+    explanation: Correct. Reset by count only removes the newest commits.
+  - id: c
+    text: Either order gives the same result.
+    explanation: The order changes which commit `HEAD~1` names.
+  - id: d
+    text: Amend the local commit, then revert.
+    explanation: Amend does not remove a commit.
+  correct_option: b
+  explanation: Remove the local commits with reset first, then add the revert on top.
+- id: ats133-final-q13
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the reflog.
+  source_readings:
+  - sections/section-010/module-30/course-010-what-the-reflog-records.md
+  prompt: 'In the line `92b82f1 HEAD@{2}: commit: Measure the tail`, what does `HEAD@{2}` mean?'
+  options:
+  - id: a
+    text: The second commit of the branch.
+    explanation: Reflog names count moves, not commits.
+  - id: b
+    text: Where `HEAD` was two moves ago.
+    explanation: Correct. `HEAD@{0}` is now.
+  - id: c
+    text: Two commits before `HEAD`.
+    explanation: That is `HEAD~2`.
+  - id: d
+    text: The commit has two parents.
+    explanation: Reflog names do not describe parents.
+  correct_option: b
+  explanation: '`HEAD@{n}` is the position of `HEAD` n moves ago.'
+- id: ats133-final-q14
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Recover commits after a hard reset.
+  source_readings:
+  - sections/section-010/module-30/course-020-recover-after-a-hard-reset.md
+  prompt: After `git reset --hard HEAD~2`, two commits are gone from `git log`. What do you do first to
+    bring them back?
+  options:
+  - id: a
+    text: Write the files again and commit them.
+    explanation: That makes new commits, not the lost ones.
+  - id: b
+    text: Run `git revert HEAD`.
+    explanation: Revert undoes a commit; it does not bring lost ones back.
+  - id: c
+    text: Run `git reflog` and find the entry from before the reset.
+    explanation: Correct. Then run `git reset --hard` with that entry.
+  - id: d
+    text: Clone the repository again.
+    explanation: A clone does not have your local commits or your reflog.
+  correct_option: c
+  explanation: Read the reflog, check the entry with `git show`, then `git reset --hard <entry>`.
+- id: ats133-final-q15
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know the limits of the reflog.
+  source_readings:
+  - sections/section-010/module-30/course-010-what-the-reflog-records.md
+  prompt: Which statement about the reflog is true?
+  options:
+  - id: a
+    text: It is shared with everyone through `git push`.
+    explanation: The reflog stays in your repository.
+  - id: b
+    text: It keeps every entry forever.
+    explanation: Old entries expire when Git cleans up.
+  - id: c
+    text: It is local to one repository, and `git clone` does not copy it.
+    explanation: Correct. A fresh clone has an almost empty reflog.
+  - id: d
+    text: It records uncommitted edits.
+    explanation: It records commits only.
+  correct_option: c
+  explanation: The reflog is private to one repository and its entries expire.

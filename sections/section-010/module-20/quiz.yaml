@@ -1,0 +1,178 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats133-010-02
+course_id: ATS133
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Revert Or Reset A Commit
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats133-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what git revert does.
+  source_readings:
+  - sections/section-010/module-20/course-010-revert-a-commit.md
+  prompt: What does `git revert 7fa4ab8` do?
+  options:
+  - id: a
+    text: It deletes commit `7fa4ab8` from the history.
+    explanation: Revert removes nothing from the history.
+  - id: b
+    text: It adds a new commit that makes the opposite change of `7fa4ab8`.
+    explanation: Correct. The bad commit stays, and the new commit undoes it.
+  - id: c
+    text: It moves the branch back to `7fa4ab8`.
+    explanation: That is what `git reset 7fa4ab8` does.
+  - id: d
+    text: It restores the files of `7fa4ab8` in the working tree only.
+    explanation: Revert makes a commit.
+  correct_option: b
+  explanation: '`git revert <commit>` adds a commit with the opposite change and keeps the history as
+    it is.'
+- id: ats133-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name a commit relative to HEAD.
+  source_readings:
+  - sections/section-010/module-20/course-010-revert-a-commit.md
+  prompt: '`git log --oneline` shows four commits. Which name points to the second newest?'
+  options:
+  - id: a
+    text: '`HEAD`'
+    explanation: '`HEAD` is the newest commit.'
+  - id: b
+    text: '`HEAD~1`'
+    explanation: Correct. `HEAD~1` is one commit before `HEAD`.
+  - id: c
+    text: '`HEAD~2`'
+    explanation: That is two commits before `HEAD`, the third newest.
+  - id: d
+    text: '`HEAD@{2}`'
+    explanation: That is a reflog name, not a count of commits.
+  correct_option: b
+  explanation: '`HEAD~N` names the commit N steps before `HEAD` on the branch.'
+- id: ats133-010-02-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose the reset mode that keeps changes staged.
+  source_readings:
+  - sections/section-010/module-20/course-020-reset-moves-the-branch.md
+  prompt: You want to remove the last commit from the branch but keep its changes staged, ready to commit
+    again. Which command do you run?
+  options:
+  - id: a
+    text: '`git reset --soft HEAD~1`'
+    explanation: Correct. The branch moves back and the staging area keeps the changes.
+  - id: b
+    text: '`git reset --mixed HEAD~1`'
+    explanation: The changes stay in the files, but they are unstaged.
+  - id: c
+    text: '`git reset --hard HEAD~1`'
+    explanation: The changes are thrown away.
+  - id: d
+    text: '`git revert HEAD`'
+    explanation: That adds a new commit instead of removing one.
+  correct_option: a
+  explanation: '`--soft` moves only the branch; the staging area and the working tree keep the changes.'
+- id: ats133-010-02-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Predict the result of the default reset mode.
+  source_readings:
+  - sections/section-010/module-20/course-020-reset-moves-the-branch.md
+  prompt: The last commit added `debug.md`. After `git reset HEAD~1`, where is `debug.md`?
+  options:
+  - id: a
+    text: Staged as a new file.
+    explanation: That is the result of `--soft`.
+  - id: b
+    text: In the folder, untracked.
+    explanation: 'Correct. `--mixed` is the default: the change stays in the working tree but is unstaged.'
+  - id: c
+    text: Gone from the folder.
+    explanation: That is the result of `--hard`.
+  - id: d
+    text: Still in the last commit.
+    explanation: The commit is no longer on the branch.
+  correct_option: b
+  explanation: Without an option, `git reset` uses `--mixed`, which resets the staging area and keeps
+    the working tree.
+- id: ats133-010-02-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know what --hard throws away.
+  source_readings:
+  - sections/section-010/module-20/course-020-reset-moves-the-branch.md
+  prompt: You have an uncommitted edit in `route.md` and run `git reset --hard HEAD~1`. What happens to
+    the edit?
+  options:
+  - id: a
+    text: It stays, because it does not belong to the removed commit.
+    explanation: '`--hard` resets every file in the working tree.'
+  - id: b
+    text: It is staged.
+    explanation: '`--hard` resets the staging area too.'
+  - id: c
+    text: It is lost, together with the changes of the removed commit.
+    explanation: Correct. Run `git status` before any `--hard` reset.
+  - id: d
+    text: Git refuses the reset until you commit it.
+    explanation: Git does not ask; it overwrites the edit.
+  correct_option: c
+  explanation: '`git reset --hard` makes the staging area and the working tree match the commit, so uncommitted
+    edits are lost for good.'
+- id: ats133-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose revert or reset for a shared commit.
+  source_readings:
+  - sections/section-010/module-20/course-030-choose-revert-or-reset.md
+  prompt: A commit with a bug is already in the shared repository, and others have fetched it. How do
+    you undo it?
+  options:
+  - id: a
+    text: '`git reset --hard` to the commit before it, then push.'
+    explanation: That drops a shared commit; the push is refused, and forcing it breaks others' history.
+  - id: b
+    text: '`git revert` the commit and share the new commit.'
+    explanation: Correct. Revert keeps the shared history and records the undo.
+  - id: c
+    text: '`git commit --amend` the bug away.'
+    explanation: Amend only replaces the last commit and changes its ID; it is for local commits.
+  - id: d
+    text: '`git restore` the file.'
+    explanation: That only changes your working tree, not the history.
+  correct_option: b
+  explanation: Shared commits are undone with `git revert`. Reset is only for commits that are local only.
+- id: ats133-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find out which commits are local only.
+  source_readings:
+  - sections/section-010/module-20/course-030-choose-revert-or-reset.md
+  prompt: '`git status` says `Your branch is ahead of ''origin/main'' by 2 commits.` What does that tell
+    you?'
+  options:
+  - id: a
+    text: The shared repository has two commits you do not have.
+    explanation: That would be "behind", not "ahead".
+  - id: b
+    text: The two newest commits on your branch are not in the shared branch yet, so you may reset them.
+    explanation: Correct. Those commits are local only.
+  - id: c
+    text: Two commits have conflicts.
+    explanation: Ahead and behind say nothing about conflicts.
+  - id: d
+    text: You must revert two commits.
+    explanation: Local-only commits can be removed with reset.
+  correct_option: b
+  explanation: '"Ahead by N" counts the commits that only your repository has. Those are the commits you
+    may reset.'

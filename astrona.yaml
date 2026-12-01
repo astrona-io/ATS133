@@ -1,0 +1,179 @@
+# Course manifest for ATS133 - Git Fundamentals: Undoing Mistakes (ATP025).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to the official Git documentation.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS133
+  title: 'Git Fundamentals: Undoing Mistakes'
+  maturity: alpha
+  description: 'Reading, labs and knowledge checks for Undoing Mistakes, the fourth domain
+    of Git Fundamentals: how to discard and unstage changes, fix the last commit, revert or
+    reset a commit, and recover lost commits with the reflog.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Undoing Mistakes
+  description: How to discard and unstage changes, fix the last commit, revert or reset a
+    commit, and recover lost commits with the reflog.
+  status: alpha
+  content:
+  - type: reading
+    title: Undoing Mistakes
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: Restore Files And Amend A Commit
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: Discard Changes With Restore
+    path: sections/section-010/module-10/course-010-discard-changes-with-restore.md
+  - type: reading
+    title: Unstage With Restore Staged
+    path: sections/section-010/module-10/course-020-unstage-with-restore-staged.md
+  - type: reading
+    title: Fix The Last Commit With Amend
+    path: sections/section-010/module-10/course-030-fix-the-last-commit-with-amend.md
+  - type: reading
+    title: Unstage A File And Fix The Last Message — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Unstage A File And Fix The Last Message
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: git-restore
+    task_kind: fix
+    learning_goals:
+    - Unstage a file without losing it and fix the message of the last commit with amend.
+    tags:
+    - git
+    - git-restore
+    - git-commit-amend
+    resources:
+    - name: git restore
+      url: https://git-scm.com/docs/git-restore
+    - name: git commit
+      url: https://git-scm.com/docs/git-commit
+  - type: reading
+    title: Unstage A File And Fix The Last Message — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Restore Files And Amend A Commit'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Revert Or Reset A Commit
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Revert A Commit
+    path: sections/section-010/module-20/course-010-revert-a-commit.md
+  - type: reading
+    title: Reset Moves The Branch
+    path: sections/section-010/module-20/course-020-reset-moves-the-branch.md
+  - type: reading
+    title: Choose Revert Or Reset
+    path: sections/section-010/module-20/course-030-choose-revert-or-reset.md
+  - type: reading
+    title: Revert A Shared Commit And Reset A Local One — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Revert A Shared Commit And Reset A Local One
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: git-revert
+    task_kind: fix
+    learning_goals:
+    - Remove a local-only commit with reset and undo a shared commit with revert.
+    tags:
+    - git
+    - git-revert
+    - git-reset
+    resources:
+    - name: git revert
+      url: https://git-scm.com/docs/git-revert
+    - name: git reset
+      url: https://git-scm.com/docs/git-reset
+  - type: reading
+    title: Revert A Shared Commit And Reset A Local One — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Revert Or Reset A Commit'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Recover Lost Commits With The Reflog
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: What The Reflog Records
+    path: sections/section-010/module-30/course-010-what-the-reflog-records.md
+  - type: reading
+    title: Recover After A Hard Reset
+    path: sections/section-010/module-30/course-020-recover-after-a-hard-reset.md
+  - type: reading
+    title: Recover Commits Lost To A Hard Reset — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Recover Commits Lost To A Hard Reset
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 10m
+    topic: git-reflog
+    task_kind: fix
+    learning_goals:
+    - Find commits lost to a hard reset in the reflog and move the branch back to them.
+    tags:
+    - git
+    - git-reflog
+    - git-reset
+    resources:
+    - name: git reflog
+      url: https://git-scm.com/docs/git-reflog
+    - name: git reset
+      url: https://git-scm.com/docs/git-reset
+  - type: reading
+    title: Recover Commits Lost To A Hard Reset — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Recover Lost Commits With The Reflog'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 6
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 15
+    pass_score: 70
